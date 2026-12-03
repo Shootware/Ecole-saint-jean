@@ -1,0 +1,31 @@
+/* Hallmark base.css — the Floor rules every build obeys */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body { min-height: 100vh; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+img { vertical-align: middle; }
+
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; background: none; border: none; }
+
+ul, ol { list-style: none; }
+table { border-collapse: collapse; border-spacing: 0; }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+::marker { color: var(--color-muted); }
+
+[data-slot] { position: relative; background: var(--color-paper-2); }
+[data-slot]::before { content: ''; position: absolute; inset: 0; z-index: 0; background: var(--color-paper-2); pointer-events: none; }
+[data-slot] > * { position: relative; z-index: 1; }
+
+.fill { color: var(--color-muted); border: 1px dashed var(--color-rule); border-radius: var(--radius-card); padding: var(--space-xs) var(--space-sm); font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
