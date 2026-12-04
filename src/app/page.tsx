@@ -57,18 +57,99 @@ export default function Home() {
         <section id="directeur" className="section director-welcome" aria-labelledby="director-title">
           <div className="container">
             <div className="director-grid grid-12">
-              <div className="director-text" id="director-text" style={{ gridColumn: '1 / 7' }}>
+              <div className="director-text" id="director-text">
                 <h2 id="director-title" className="section-head">Mot du directeur</h2>
                 <div className="director-content">
-                  <p className="lead">« Bienvenue au Collège Saint-Jean. Ici, l'excellence ne se mesure pas seulement aux résultats, mais à la personne que chaque élève devient. »</p>
+                  <p className="director-quote">Bienvenue au Collège Saint-Jean. Ici, l'excellence ne se mesure pas seulement aux résultats, mais à la personne que chaque élève devient.</p>
                   <p>Notre établissement accompagne les jeunes depuis plus de 50 ans dans une démarche éducative globale : transmission des savoirs, développement de l'esprit critique, éducation à la citoyenneté et ouverture au monde.</p>
                   <p>Chaque membre de notre communauté — enseignants, personnels, familles — partage cette ambition : offrir à chaque élève les clés de sa réussite personnelle et collective.</p>
-                  <cite className="director-signature">— Jean-Marc Dubois, Directeur</cite>
+                  <div className="director-signature-wrap">
+                    <img className="director-signature-img" src="/images/directeur.jpg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" />
+                    <div className="director-signature-text">
+                      <cite className="director-signature-name">Jean-Marc Dubois</cite>
+                      <span className="director-signature-role">Directeur du Collège Saint-Jean</span>
+                    </div>
+                  </div>
+                  <a href="/mot-du-directeur" className="director-readmore">Lire le mot complet du directeur</a>
                 </div>
               </div>
-              <div className="director-photo frame grained" id="director-photo" style={{ gridColumn: '7 / 13', gridRow: '1 / 3' }} data-slot="director" data-alt="Portrait du directeur Jean-Marc Dubois">
-                <img src="/images/directeur.jpg" alt="Jean-Marc Dubois, Directeur du Collège Saint-Jean" width="600" height="720" loading="lazy" />
+              <div className="director-photo" id="director-photo">
+                <div className="frame grained" data-slot="director" data-alt="Portrait du directeur Jean-Marc Dubois">
+                  <img src="/images/directeur.jpg" alt="Jean-Marc Dubois, Directeur du Collège Saint-Jean" width="600" height="720" loading="lazy" />
+                </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="histoire" className="section history" aria-labelledby="history-title">
+          <div className="history-bg" aria-hidden="true" />
+          <div className="container">
+            <div className="history-grid grid-12">
+              <div className="history-intro" data-reveal>
+                <h2 id="history-title" className="section-head">Histoire & Valeurs</h2>
+                <p className="lead">Depuis 1972, le Collège Saint-Jean accompagne les élèves de la 6e à la 3e dans un cadre bienveillant et exigeant.</p>
+                <p>Fondé au cœur de Paris, notre établissement est né d'une conviction simple : chaque jeune mérite un accompagnement personnalisé pour révéler tout son potentiel.</p>
+                <p>Aujourd'hui, le collège accueille plus de 600 élèves et s'appuie sur une équipe de 45 enseignants attachés à transmettre des savoirs solides et des valeurs humaines durables.</p>
+                <div className="history-photo">
+                  <div className="frame grained">
+                    <img src="/images/college.png" alt="Le bâtiment du Collège Saint-Jean" width="800" height="600" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div className="history-body">
+                <ol className="timeline">
+                  <li className="timeline-item" data-reveal>
+                    <span className="timeline-year">1972</span>
+                    <p className="timeline-text">Fondation du Collège Saint-Jean et accueil des premiers élèves de 6e.</p>
+                  </li>
+                  <li className="timeline-item" data-reveal>
+                    <span className="timeline-year">1988</span>
+                    <p className="timeline-text">Construction du bâtiment actuel et ouverture du CDI et des premières salles spécialisées.</p>
+                  </li>
+                  <li className="timeline-item" data-reveal>
+                    <span className="timeline-year">2005</span>
+                    <p className="timeline-text">Lancement des classes européennes et du programme d'immersion linguistique.</p>
+                  </li>
+                  <li className="timeline-item" data-reveal>
+                    <span className="timeline-year">2016</span>
+                    <p className="timeline-text">Rénovation complète des laboratoires et ouverture de l'espace numérique.</p>
+                  </li>
+                  <li className="timeline-item" data-reveal>
+                    <span className="timeline-year">2024</span>
+                    <p className="timeline-text">Plus de 50 ans d'excellence éducative : 600 élèves accompagnés chaque année.</p>
+                  </li>
+                  <li className="timeline-item" data-reveal>
+                    <span className="timeline-year">2026</span>
+                    <p className="timeline-text">Rentrée 2026 : de nouveaux projets pédagogiques et un campus toujours plus vivant.</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div className="values">
+              <h3 className="values-head" data-reveal>Nos valeurs</h3>
+              <ul className="values-list">
+                <li className="value-item" data-reveal>
+                  <span className="value-num">01</span>
+                  <span className="value-name">Respect</span>
+                  <span className="value-text">Le respect de soi, des autres et du cadre commun fonde la vie au collège, chaque jour.</span>
+                </li>
+                <li className="value-item" data-reveal>
+                  <span className="value-num">02</span>
+                  <span className="value-name">Responsabilité</span>
+                  <span className="value-text">Apprendre à assumer ses actes et ses choix, dans les études comme dans la vie collective.</span>
+                </li>
+                <li className="value-item" data-reveal>
+                  <span className="value-num">03</span>
+                  <span className="value-name">Curiosité</span>
+                  <span className="value-text">L'envie d'apprendre, de questionner et de découvrir anime nos élèves et nos équipes.</span>
+                </li>
+                <li className="value-item" data-reveal>
+                  <span className="value-num">04</span>
+                  <span className="value-name">Solidarité</span>
+                  <span className="value-text">S'entraider et se soutenir : la réussite de chacun passe par celle de tous.</span>
+                </li>
+              </ul>
             </div>
           </div>
         </section>
@@ -153,15 +234,14 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
         }}
       />
       <Script
-        id="director-reveal"
+        id="scroll-reveal"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `(function() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return;
-  const textEl = document.getElementById('director-text');
-  const photoEl = document.getElementById('director-photo');
-  if (!textEl || !photoEl) return;
+  const targets = document.querySelectorAll('[data-reveal], #director-text, #director-photo');
+  if (!targets.length) return;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -170,8 +250,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
       }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
-  observer.observe(textEl);
-  observer.observe(photoEl);
+  targets.forEach(t => observer.observe(t));
 })();`
         }}
       />
