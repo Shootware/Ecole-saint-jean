@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SimpleNav from '@/components/SimpleNav';
 
 export const metadata: Metadata = {
   title: 'Mot du directeur — Collège Saint-Jean',
@@ -8,24 +9,7 @@ export const metadata: Metadata = {
 export default function MotDuDirecteurPage() {
   return (
     <>
-      <header className="nav" role="banner">
-        <div className="container nav-inner">
-          <a href="/" className="wordmark" aria-label="Collège Saint-Jean — Accueil">
-            <img
-              className="wordmark-logo"
-              src="/images/logo-ecole-saint-jean.png"
-              alt=""
-              aria-hidden="true"
-              width="44"
-              height="44"
-            />
-            <span>Collège Saint-Jean</span>
-          </a>
-          <div className="nav-actions">
-            <a href="/#directeur" className="btn btn--secondary">Retour à l'accueil</a>
-          </div>
-        </div>
-      </header>
+      <SimpleNav />
 
       <main id="main-content">
         <section className="section director-welcome" aria-labelledby="director-title">
@@ -55,6 +39,48 @@ export default function MotDuDirecteurPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+        <section id="biographie" className="section bio-section" aria-labelledby="bio-title">
+          <div className="container">
+            <h2 id="bio-title" className="section-head" data-flow is-visible>Biographie</h2>
+            <div className="bio-body">
+              <p className="lead">Jean-Marc Dubois a consacré plus de trente ans de sa vie à l'enseignement et à la direction d'établissements scolaires.</p>
+              <p>Né en 1968, agrégé d'histoire-géographie, il débute comme professeur de lycée avant de rejoindre l'équipe de direction. Père de trois enfants, il a fait de l'accompagnement personnalisé de chaque élève le fil conducteur de son action, convaincu que l'école doit être un lieu d'épanouissement autant que d'exigence.</p>
+              <p>Après sept ans comme proviseur adjoint en région parisienne, il est nommé directeur du Collège Saint-Jean en 2012. Depuis, il a porté de nombreux projets : classes européennes, espace numérique, partenariats culturels et actions de solidarité avec des associations locales.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="parcours" className="section bio-section bio-section--alt" aria-labelledby="parcours-title">
+          <div className="container">
+            <h2 id="parcours-title" className="section-head" data-flow is-visible>Parcours</h2>
+            <ol className="timeline">
+              <li className="timeline-item" data-reveal is-visible>
+                <span className="timeline-year">1990</span>
+                <p className="timeline-text">Obtient l'agrégation d'histoire-géographie et devient professeur au lycée.</p>
+              </li>
+              <li className="timeline-item" data-reveal is-visible>
+                <span className="timeline-year">1996</span>
+                <p className="timeline-text">Professeur principal, il lance les premiers dispositifs d'accompagnement personnalisé des élèves.</p>
+              </li>
+              <li className="timeline-item" data-reveal is-visible>
+                <span className="timeline-year">2005</span>
+                <p className="timeline-text">Devient conseiller principal d'éducation (CPE) et pilote la vie scolaire de l'établissement.</p>
+              </li>
+              <li className="timeline-item" data-reveal is-visible>
+                <span className="timeline-year">2012</span>
+                <p className="timeline-text">Nommé directeur du Collège Saint-Jean, qu'il dirige aujourd'hui avec une équipe de 45 enseignants.</p>
+              </li>
+              <li className="timeline-item" data-reveal is-visible>
+                <span className="timeline-year">2016</span>
+                <p className="timeline-text">Pilote la rénovation complète des laboratoires et l'ouverture de l'espace numérique.</p>
+              </li>
+              <li className="timeline-item" data-reveal is-visible>
+                <span className="timeline-year">2024</span>
+                <p className="timeline-text">Célèbre les 50 ans du collège et ouvre les classes européennes à tous les niveaux.</p>
+              </li>
+            </ol>
           </div>
         </section>
       </main>
