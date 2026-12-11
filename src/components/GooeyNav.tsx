@@ -53,21 +53,25 @@ export default function GooeyNav({ links, label = 'Navigation principale' }: { l
           aria-hidden="true"
           style={{ left: blob.left, width: blob.width, opacity: blob.opacity, filter: `url(#${filterId})` }}
         />
-        {links.map((link, i) => (
-          <a
-            key={link.href}
-            ref={(el) => {
-              linkRefs.current[i] = el;
-            }}
-            href={link.href}
-            className={active === i ? 'nav-link gooey-link is-active' : 'nav-link gooey-link'}
-            onMouseEnter={() => setActive(i)}
-            onFocus={() => setActive(i)}
-            onClick={() => setActive(i)}
-          >
-            {link.label}
-          </a>
-        ))}
+        {links.map((link, i) => {
+          const isCrossPageAnchor = link.href.startsWith('/') && link.href.includes('#');
+          return (
+            <a
+              key={link.href}
+              ref={(el) => {
+                linkRefs.current[i] = el;
+              }}
+              href={link.href}
+              className={active === i ? 'nav-link gooey-link is-active' : 'nav-link gooey-link'}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              onClick={() => setActive(i)}
+              data-instant-scroll={isCrossPageAnchor ? '' : undefined}
+            >
+              {link.label}
+            </a>
+          );
+        })}
       </nav>
     </>
   );

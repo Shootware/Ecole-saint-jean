@@ -1,38 +1,51 @@
+'use client';
+
+import Image from 'next/image';
+import { useState } from 'react';
 import FolderMenu from '@/components/FolderMenu';
 import GooeyNav, { type NavLinkItem } from '@/components/GooeyNav';
+import MobileNavDrawer from '@/components/MobileNavDrawer';
 import PhotoCarousel from '@/components/PhotoCarousel';
 import TypingLead from '@/components/TypingLead';
+import CyclesSection from '@/components/CyclesSection';
+import InfrastructuresSection from '@/components/InfrastructuresSection';
+import ActualitesSection from '@/components/ActualitesSection';
+import GalerieSection from '@/components/GalerieSection';
+import { valeursAccueil } from '@/data/values';
 
 const homeNavLinks: NavLinkItem[] = [
-  { href: '#histoire', label: 'Histoire & Valeurs' },
-  { href: '/mot-du-directeur#biographie', label: 'Biographie' },
-  { href: '/mot-du-directeur#parcours', label: 'Parcours' },
-  { href: '#equipe', label: 'Équipe' },
-  { href: '#vie-scolaire', label: 'Vie scolaire' },
-  { href: '#infos', label: 'Infos pratiques' },
+  { href: '#presentation', label: 'Présentation' },
+  { href: '#directeur', label: 'Direction' },
+  { href: '#cycles', label: 'Enseignement' },
+  { href: '#infrastructures', label: 'Infrastructures' },
+  { href: '#actualites', label: 'Actualités' },
+  { href: '#galerie', label: 'Galerie' },
 ];
 
 const historyPhotos = [
-  { src: '/images/college.png', alt: 'Le bâtiment du Collège Saint-Jean' },
-  { src: '/images/eleve%20classe.png', alt: 'Élèves en classe au Collège Saint-Jean' },
-  { src: '/images/bibliotheqie.png', alt: 'La bibliothèque du collège' },
-  { src: '/images/elevelabo.png', alt: 'Élèves en travaux pratiques au laboratoire' },
-  { src: '/images/eleve%20colege.png', alt: 'Élèves dans la cour du collège' },
+  { src: '/images/college.webp', alt: 'Le bâtiment du Collège Saint-Jean' },
+  { src: '/images/eleve-classe.webp', alt: 'Élèves en classe au Collège Saint-Jean' },
+  { src: '/images/bibliotheque.webp', alt: 'La bibliothèque du collège' },
+  { src: '/images/eleve-laboratoire.webp', alt: 'Élèves en travaux pratiques au laboratoire' },
+  { src: '/images/eleve-college.webp', alt: 'Élèves dans la cour du collège' },
 ];
 
 export default function Home() {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
   return (
     <>
       <header className="nav" role="banner">
         <div className="container nav-inner">
           <a href="/" className="wordmark" aria-label="Collège Saint-Jean — Accueil">
-            <img
+            <Image
               className="wordmark-logo"
-              src="/images/logo-ecole-saint-jean.png"
+              src="/images/logo-ecole-saint-jean.webp"
               alt=""
               aria-hidden="true"
-              width="44"
-              height="44"
+              width={44}
+              height={44}
+              priority
             />
             <span>Collège Saint-Jean</span>
           </a>
@@ -46,31 +59,115 @@ export default function Home() {
             <a href="#contact" className="btn btn--secondary">Nous contacter</a>
             <a href="#inscription" className="btn btn--primary">S'inscrire</a>
           </div>
+          <button
+            className="nav-hamburger"
+            aria-expanded={mobileNavOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileNavOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            onClick={() => setMobileNavOpen(!mobileNavOpen)}
+          >
+            <div className="hamburger-box">
+              <span className="hamburger-line" aria-hidden="true" />
+              <span className="hamburger-line" aria-hidden="true" />
+              <span className="hamburger-line" aria-hidden="true" />
+            </div>
+          </button>
         </div>
       </header>
+      <MobileNavDrawer
+        isOpen={mobileNavOpen}
+        onClose={() => setMobileNavOpen(false)}
+        links={homeNavLinks}
+        showLangSelect
+        showCtaButtons
+      />
 
       <main id="main-content">
+        {/* A. HERO SECTION */}
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-bg" aria-hidden="true" />
           <div className="hero-overlay" aria-hidden="true" />
           <div className="hero-content">
             <div className="hero-text">
-              <h1 id="hero-title" className="hero-head">
+              <div className="hero-badge" data-reveal>
+                <span className="badge badge--outline-light" style={{ borderColor: 'var(--color-ink-inverse)', color: 'var(--color-ink-inverse)' }}>
+                  Travail – Discipline – Prière
+                </span>
+              </div>
+              <h1 id="hero-title" className="hero-head" data-reveal>
                 <span className="misreg" data-text="Excellence">Excellence</span> éducative, valeurs humaines
               </h1>
               <TypingLead
                 id="hero-typing"
                 className="hero-lead lead typing"
                 text="Un collège où chaque élève grandit, apprend et s'épanouit dans un cadre bienveillant et exigeant."
+                data-reveal
               />
-              <div className="hero-actions">
-                <a href="#inscription" className="btn btn--on-dark">Inscrire mon enfant</a>
-                <a href="#contact" className="btn btn--outline-light">Visiter l'établissement</a>
+              <div className="hero-actions" data-reveal>
+                <a href="#inscription" className="btn btn--on-dark btn--lg">Inscrire mon enfant</a>
+                <a href="#contact" className="btn btn--outline-light btn--lg">Visiter l'établissement</a>
               </div>
             </div>
           </div>
         </section>
 
+        {/* B. PRÉSENTATION DE L'ÉTABLISSEMENT */}
+        <section id="presentation" className="section presentation-section" aria-labelledby="presentation-title">
+          <div className="container">
+            <div className="presentation-grid grid-12">
+              <div className="presentation-content" style={{ gridColumn: '1 / 8' }} data-reveal>
+                <header className="section-header">
+                  <h2 id="presentation-title" className="section-head">Le Collège Saint-Jean</h2>
+                  <p className="section-lead lead">Plus de 50 ans d'engagement au service de la réussite de chaque élève.</p>
+                </header>
+                <div className="presentation-text">
+                  <p>Fondé en 1972 au cœur de Paris, le Collège Saint-Jean accueille aujourd'hui <strong>plus de 600 élèves</strong> de la 6e à la 3e, encadrés par une équipe de <strong>45 enseignants</strong> passionnés et expérimentés.</p>
+                  <p>Notre établissement s'inscrit dans une démarche éducative globale : transmission de savoirs solides, développement de l'esprit critique, éducation à la citoyenneté et ouverture au monde. Chaque jeune bénéficie d'un accompagnement personnalisé pour révéler tout son potentiel.</p>
+                  <p>La devise de l'école — <strong>Travail, Discipline, Prière</strong> — guide l'action quotidienne de toute la communauté éducative. Elle se décline en six valeurs fondamentales qui structurent la vie du collège.</p>
+                </div>
+                <div className="presentation-stats" role="list" aria-label="Chiffres clés" data-reveal>
+                  <div className="stat" role="listitem">
+                    <span className="stat-number">600+</span>
+                    <span className="stat-label">élèves accueillis</span>
+                  </div>
+                  <div className="stat" role="listitem">
+                    <span className="stat-number">45</span>
+                    <span className="stat-label">enseignants</span>
+                  </div>
+                  <div className="stat" role="listitem">
+                    <span className="stat-number">50+</span>
+                    <span className="stat-label">ans d'histoire</span>
+                  </div>
+                  <div className="stat" role="listitem">
+                    <span className="stat-number">100%</span>
+                    <span className="stat-label">réussite au brevet</span>
+                  </div>
+                </div>
+                <a href="/presentation" className="btn btn--primary" data-reveal>
+                  Découvrir la présentation complète
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+              <div className="presentation-image" style={{ gridColumn: '8 / 13' }} data-reveal>
+                <div className="frame grained" data-slot="campus" data-alt="Vue du campus du Collège Saint-Jean">
+                  <Image
+                    src="/images/saintjeanvueglobale.webp"
+                    alt="Campus du Collège Saint-Jean — bâtiment principal, cour et espaces verts"
+                    width={700}
+                    height={560}
+                    priority
+                    sizes="(max-width: 1100px) 100vw, 50vw"
+                    className="presentation-img"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* C. MOT DU DIRECTEUR */}
         <section id="directeur" className="section director-welcome" aria-labelledby="director-title">
           <div className="container">
             <div className="director-grid grid-12">
@@ -81,116 +178,99 @@ export default function Home() {
                   <p>Notre établissement accompagne les jeunes depuis plus de 50 ans dans une démarche éducative globale : transmission des savoirs, développement de l'esprit critique, éducation à la citoyenneté et ouverture au monde.</p>
                   <p>Chaque membre de notre communauté — enseignants, personnels, familles — partage cette ambition : offrir à chaque élève les clés de sa réussite personnelle et collective.</p>
                   <div className="director-signature-wrap">
-                    <img className="director-signature-img" src="/images/directeur.jpg" alt="" aria-hidden="true" width="56" height="56" loading="lazy" />
+                    <Image className="director-signature-img" src="/images/directeur.webp" alt="" aria-hidden="true" width={56} height={56} loading="lazy" />
                     <div className="director-signature-text">
                       <cite className="director-signature-name">Jean-Marc Dubois</cite>
                       <span className="director-signature-role">Directeur du Collège Saint-Jean</span>
                     </div>
                   </div>
-                  <a href="/mot-du-directeur" className="director-readmore">Lire le mot complet du directeur</a>
+                  <a href="/mot-du-directeur" className="director-cta">Lire le mot complet du directeur</a>
                 </div>
               </div>
               <div className="director-photo" id="director-photo">
                 <div className="frame grained" data-slot="director" data-alt="Portrait du directeur Jean-Marc Dubois">
-                  <img src="/images/directeur.jpg" alt="Jean-Marc Dubois, Directeur du Collège Saint-Jean" width="600" height="720" loading="lazy" />
+                  <Image src="/images/directeur.webp" alt="Jean-Marc Dubois, Directeur du Collège Saint-Jean" width={600} height={720} priority sizes="(max-width: 1100px) 100vw, 50vw" />
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="histoire" className="section history" aria-labelledby="history-title">
-          <div className="history-bg" aria-hidden="true" />
+        {/* D. CYCLES D'ENSEIGNEMENT */}
+        <CyclesSection />
+
+        {/* E. INFRASTRUCTURES */}
+        <InfrastructuresSection />
+
+        {/* F. VALEURS — déjà dans la section Histoire, mais on ajoute un renvoi */}
+        <section id="valeurs" className="section values-highlight" aria-labelledby="valeurs-title">
           <div className="container">
-            <div className="history-grid grid-12">
-              <div className="history-intro" data-reveal>
-                <h2 id="history-title" className="section-head" data-flow>Histoire & Valeurs</h2>
-                <p className="lead">Depuis 1972, le Collège Saint-Jean accompagne les élèves de la 6e à la 3e dans un cadre bienveillant et exigeant.</p>
-                <p>Fondé au cœur de Paris, notre établissement est né d'une conviction simple : chaque jeune mérite un accompagnement personnalisé pour révéler tout son potentiel.</p>
-                <p>Aujourd'hui, le collège accueille plus de 600 élèves et s'appuie sur une équipe de 45 enseignants attachés à transmettre des savoirs solides et des valeurs humaines durables.</p>
-                <div className="history-photo">
-                  <div className="frame grained">
-                    <PhotoCarousel images={historyPhotos} label="Photos de la vie au collège" />
-                  </div>
-                </div>
-                <FolderMenu />
-              </div>
-              <div className="history-body">
-                <ol className="timeline">
-                  <li className="timeline-item" data-reveal>
-                    <span className="timeline-year">1972</span>
-                    <p className="timeline-text">Fondation du Collège Saint-Jean et accueil des premiers élèves de 6e.</p>
-                  </li>
-                  <li className="timeline-item" data-reveal>
-                    <span className="timeline-year">1988</span>
-                    <p className="timeline-text">Construction du bâtiment actuel et ouverture du CDI et des premières salles spécialisées.</p>
-                  </li>
-                  <li className="timeline-item" data-reveal>
-                    <span className="timeline-year">2005</span>
-                    <p className="timeline-text">Lancement des classes européennes et du programme d'immersion linguistique.</p>
-                  </li>
-                  <li className="timeline-item" data-reveal>
-                    <span className="timeline-year">2016</span>
-                    <p className="timeline-text">Rénovation complète des laboratoires et ouverture de l'espace numérique.</p>
-                  </li>
-                  <li className="timeline-item" data-reveal>
-                    <span className="timeline-year">2024</span>
-                    <p className="timeline-text">Plus de 50 ans d'excellence éducative : 600 élèves accompagnés chaque année.</p>
-                  </li>
-                  <li className="timeline-item" data-reveal>
-                    <span className="timeline-year">2026</span>
-                    <p className="timeline-text">Rentrée 2026 : de nouveaux projets pédagogiques et un campus toujours plus vivant.</p>
-                  </li>
-                </ol>
-              </div>
+            <header className="section-header" data-reveal>
+              <h2 id="valeurs-title" className="section-head">Nos valeurs fondamentales</h2>
+              <p className="section-lead lead">Six piliers qui guident chaque jour la vie de notre établissement.</p>
+            </header>
+            <ul className="values-list values-list--3" role="list">
+              {valeursAccueil.map((v, index) => (
+                <li key={v.name} className="value-item card" data-reveal data-reveal-delay={index * 100}>
+                  <span className="value-icon" aria-hidden="true">{v.icon}</span>
+                  <span className="value-name">{v.name}</span>
+                  <span className="value-text">{v.text}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="values-cta" data-reveal>
+              <a href="/projet-educatif" className="btn btn--secondary">
+                Voir les 6 valeurs fondamentales
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
             </div>
-            <div className="values" id="valeurs">
-              <h3 className="values-head section-head" data-reveal>Nos valeurs</h3>
-              <ul className="values-list">
-                <li className="value-item" data-reveal>
-                  <span className="value-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-                      <path d="m9 12 2 2 4-4" />
+          </div>
+        </section>
+
+        {/* G. ACTUALITÉS & ÉVÉNEMENTS */}
+        <ActualitesSection />
+
+        {/* H. GALERIE */}
+        <GalerieSection />
+
+        {/* I. APPEL À L'ACTION FINAL */}
+        <section id="cta-final" className="section cta-final-section" aria-labelledby="cta-final-title">
+          <div className="container">
+            <div className="cta-final-card card card--elevated" data-reveal>
+              <div className="cta-final-content">
+                <h2 id="cta-final-title" className="section-head">Prêt à nous rejoindre ?</h2>
+                <p className="lead">Inscrivez votre enfant, venez nous rencontrer ou posez-nous vos questions. L'équipe du Collège Saint-Jean est à votre écoute.</p>
+                <div className="cta-final-actions">
+                  <a href="#inscription" className="btn btn--primary btn--lg">
+                    Préinscription en ligne
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="16" y1="13" x2="8" y2="13" />
+                      <line x1="16" y1="17" x2="8" y2="17" />
+                      <polyline points="10 9 9 9 8 9" />
                     </svg>
-                  </span>
-                  <span className="value-name">Respect</span>
-                  <span className="value-text">Le respect de soi, des autres et du cadre commun fonde la vie au collège, chaque jour.</span>
-                </li>
-                <li className="value-item" data-reveal>
-                  <span className="value-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10" />
-                      <path d="m9 12 2 2 4-4" />
+                  </a>
+                  <a href="#contact" className="btn btn--outline btn--lg">
+                    Nous contacter
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
                     </svg>
-                  </span>
-                  <span className="value-name">Responsabilité</span>
-                  <span className="value-text">Apprendre à assumer ses actes et ses choix, dans les études comme dans la vie collective.</span>
-                </li>
-                <li className="value-item" data-reveal>
-                  <span className="value-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5" />
-                      <path d="M9 18h6" />
-                      <path d="M10 22h4" />
+                  </a>
+                  <a href="/actualites/portes-ouvertes-2026" className="btn btn--ghost btn--lg">
+                    Portes ouvertes 18 oct.
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
                     </svg>
-                  </span>
-                  <span className="value-name">Curiosité</span>
-                  <span className="value-text">L'envie d'apprendre, de questionner et de découvrir anime nos élèves et nos équipes.</span>
-                </li>
-                <li className="value-item" data-reveal>
-                  <span className="value-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                      <circle cx="9" cy="7" r="4" />
-                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
-                  </span>
-                  <span className="value-name">Solidarité</span>
-                  <span className="value-text">S'entraider et se soutenir : la réussite de chacun passe par celle de tous.</span>
-                </li>
-              </ul>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -200,13 +280,13 @@ export default function Home() {
         <div className="container footer-grid grid-12">
           <div className="footer-brand" style={{ gridColumn: '1 / 7' }}>
             <a href="/" className="footer-wordmark" aria-label="Collège Saint-Jean — Accueil">
-              <img
+              <Image
                 className="footer-wordmark-logo"
-                src="/images/logo-ecole-saint-jean.png"
+                src="/images/logo-ecole-saint-jean.webp"
                 alt=""
                 aria-hidden="true"
-                width="56"
-                height="56"
+                width={56}
+                height={56}
               />
               <span>Collège Saint-Jean</span>
             </a>
@@ -221,11 +301,14 @@ export default function Home() {
           <nav className="footer-nav" style={{ gridColumn: '7 / 10' }} aria-label="Liens utiles">
             <h3 className="footer-head">Liens rapides</h3>
             <ul>
-              <li><a href="#histoire">Histoire & Valeurs</a></li>
-              <li><a href="#equipe">Équipe pédagogique</a></li>
-              <li><a href="#vie-scolaire">Vie scolaire</a></li>
-              <li><a href="#infos">Infos pratiques</a></li>
+              <li><a href="#presentation">Présentation</a></li>
+              <li><a href="#directeur">Direction</a></li>
+              <li><a href="#cycles">Enseignement</a></li>
+              <li><a href="#infrastructures">Infrastructures</a></li>
+              <li><a href="#actualites">Actualités</a></li>
+              <li><a href="#galerie">Galerie</a></li>
               <li><a href="#inscription">Inscription</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
           <nav className="footer-legal" style={{ gridColumn: '10 / 13' }} aria-label="Informations légales">
@@ -234,6 +317,8 @@ export default function Home() {
               <li><a href="#mentions">Mentions légales</a></li>
               <li><a href="#privacy">Politique de confidentialité</a></li>
               <li><a href="#cookies">Gestion des cookies</a></li>
+              <li><a href="#accessibilite">Accessibilité</a></li>
+              <li><a href="#plan-site">Plan du site</a></li>
             </ul>
             <p className="footer-copy">© 2025 Collège Saint-Jean. Tous droits réservés.</p>
           </nav>
@@ -242,7 +327,6 @@ export default function Home() {
           <small>Photographies : campus (Équipe collège), directeur (archives établissement), vie scolaire (équipe pédagogique).</small>
         </div>
       </footer>
-
     </>
   );
 }

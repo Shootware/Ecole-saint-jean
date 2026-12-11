@@ -1,4 +1,8 @@
+'use client';
+
+import { useState } from 'react';
 import GooeyNav, { type NavLinkItem } from '@/components/GooeyNav';
+import MobileNavDrawer from '@/components/MobileNavDrawer';
 
 const pageNavLinks: NavLinkItem[] = [
   { href: '/', label: 'Accueil' },
@@ -9,25 +13,49 @@ const pageNavLinks: NavLinkItem[] = [
 ];
 
 export default function SimpleNav() {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
   return (
-    <header className="nav" role="banner">
-      <div className="container nav-inner">
-        <a href="/" className="wordmark" aria-label="Collège Saint-Jean — Accueil">
-          <img
-            className="wordmark-logo"
-            src="/images/logo-ecole-saint-jean.png"
-            alt=""
-            aria-hidden="true"
-            width="44"
-            height="44"
-          />
-          <span>Collège Saint-Jean</span>
-        </a>
-        <GooeyNav links={pageNavLinks} label="Navigation des pages" />
-        <div className="nav-actions">
-          <a href="/" className="btn btn--secondary">Retour à l'accueil</a>
+    <>
+      <header className="nav" role="banner">
+        <div className="container nav-inner">
+          <a href="/" className="wordmark" aria-label="Collège Saint-Jean — Accueil">
+            <img
+              className="wordmark-logo"
+              src="/images/logo-ecole-saint-jean.png"
+              alt=""
+              aria-hidden="true"
+              width="44"
+              height="44"
+            />
+            <span>Collège Saint-Jean</span>
+          </a>
+          <GooeyNav links={pageNavLinks} label="Navigation des pages" />
+          <div className="nav-actions">
+            <a href="/" className="btn btn--secondary">Retour à l'accueil</a>
+          </div>
+          <button
+            className="nav-hamburger"
+            aria-expanded={mobileNavOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileNavOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            onClick={() => setMobileNavOpen(!mobileNavOpen)}
+          >
+            <div className="hamburger-box">
+              <span className="hamburger-line" aria-hidden="true" />
+              <span className="hamburger-line" aria-hidden="true" />
+              <span className="hamburger-line" aria-hidden="true" />
+            </div>
+          </button>
         </div>
-      </div>
-    </header>
+      </header>
+      <MobileNavDrawer
+        isOpen={mobileNavOpen}
+        onClose={() => setMobileNavOpen(false)}
+        links={pageNavLinks}
+        showLangSelect={false}
+        showCtaButtons={false}
+      />
+    </>
   );
 }

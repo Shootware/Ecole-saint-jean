@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 
 export type CarouselImage = {
@@ -42,15 +43,19 @@ export default function PhotoCarousel({ images, interval = 4200, label = 'Photos
     >
       <div className="carousel-track">
         {images.map((img, i) => (
-          <img
+          <Image
             key={img.src}
-            src={img.src}
+            src={img.src.replace(/\.(png|jpg|jpeg)$/i, '.webp')}
             alt={i === index ? img.alt : ''}
             aria-hidden={i !== index}
             className={i === index ? 'is-active' : undefined}
             width={800}
             height={600}
             loading={i === 0 ? 'eager' : 'lazy'}
+            sizes="(max-width: 900px) 100vw, 50vw"
+            quality={85}
+            placeholder="blur"
+            blurDataURL="data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=="
             draggable={false}
           />
         ))}

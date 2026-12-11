@@ -11,6 +11,9 @@ import { useEffect } from 'react';
  *
  * Le contenu arrive en streaming (Cache Components) : on rescanne via MutationObserver.
  * (L'effet "machine à écrire" du hero vit dans <TypingLead />.)
+ *
+ * + Interception des liens data-instant-scroll : désactive temporairement
+ *   scroll-behavior: smooth pour une navigation instantanée cross-page.
  */
 export default function PageFx() {
   useEffect(() => {
@@ -36,6 +39,30 @@ export default function PageFx() {
     return () => {
       mo.disconnect();
     };
+  }, []);
+
+  // Instant scroll pour liens cross-page marqués data-instant-scroll
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const link = target.closest('a[data-instant-scroll]') as HTMLAnchorElement | null;
+      if (!link) return;
+
+      const href = link.getAttribute('href') ?? '';
+      // Ne s'applique qu'aux ancres cross-page (ex: /#directeur, /mot-du-directeur#biographie)
+      if (!href.startsWith('/') || !href.includes('#')) return;
+
+      // Ne PAS faire e.preventDefault() — laisse le <a> naviguer normalement
+      const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      // Rétablit au prochain tick (la navigation a lieu)
+      setTimeout(() => {
+        document.documentElement.style.scrollBehavior = prevScrollBehavior;
+      }, 0);
+    };
+
+    document.addEventListener('click', onClick, { capture: true });
+    return () => document.removeEventListener('click', onClick, { capture: true });
   }, []);
 
   return null;

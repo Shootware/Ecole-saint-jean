@@ -1,0 +1,15 @@
+# *
+User-agent: *
+Allow: /
+
+# *
+User-agent: *
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Host
+Host: https://college-saint-jean.fr
+
+# Sitemaps
+Sitemap: https://college-saint-jean.fr/sitemap.xml
