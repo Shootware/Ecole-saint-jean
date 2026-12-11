@@ -8,12 +8,22 @@ export type NavLinkItem = { href: string; label: string };
  * Navigation "gooey" : un blob liquide (filtre SVG goo) glisse sous le lien
  * survolé / focalisé / cliqué. Le texte des liens reste au-dessus du blob,
  * hors du filtre, pour rester parfaitement net.
+ * Respecte prefers-reduced-motion : le blob n'anime pas si l'utilisateur le demande.
  */
 export default function GooeyNav({ links, label = 'Navigation principale' }: { links: NavLinkItem[]; label?: string }) {
   const filterId = `gooey-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const linkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const [active, setActive] = useState<number | null>(null);
   const [blob, setBlob] = useState({ left: 0, width: 0, opacity: 0 });
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduceMotion(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
 
   const syncBlob = (i: number | null) => {
     const el = i !== null ? linkRefs.current[i] : null;
@@ -27,14 +37,18 @@ export default function GooeyNav({ links, label = 'Navigation principale' }: { l
   useLayoutEffect(() => {
     syncBlob(active);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active]);
+  }, [active, reduceMotion]);
 
   useEffect(() => {
     const onResize = () => syncBlob(active);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active]);
+  }, [active, reduceMotion]);
+
+  const blobStyle = reduceMotion
+    ? { left: blob.left, width: blob.width, opacity: blob.opacity, filter: `url(#${filterId})`, transition: 'none' }
+    : { left: blob.left, width: blob.width, opacity: blob.opacity, filter: `url(#${filterId})` };
 
   return (
     <>
@@ -51,7 +65,7 @@ export default function GooeyNav({ links, label = 'Navigation principale' }: { l
         <span
           className="gooey-blob"
           aria-hidden="true"
-          style={{ left: blob.left, width: blob.width, opacity: blob.opacity, filter: `url(#${filterId})` }}
+          style={blobStyle}
         />
         {links.map((link, i) => {
           const isCrossPageAnchor = link.href.startsWith('/') && link.href.includes('#');

@@ -223,10 +223,10 @@ export default function GalerieSection() {
                 <Image
                   src={img.src}
                   alt={img.alt}
-                  width={400}
-                  height={260}
+                  width={800}
+                  height={520}
                   loading="lazy"
-                  sizes="(max-width: 900px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                  sizes="(max-width: 900px) 100vw, (max-width: 1100px) 50vw, 25vw"
                   className="galerie-img"
                 />
                 <div className="galerie-overlay">

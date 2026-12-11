@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import DynamicYear from '@/components/DynamicYear';
 import FolderMenu from '@/components/FolderMenu';
 import GooeyNav, { type NavLinkItem } from '@/components/GooeyNav';
 import MobileNavDrawer from '@/components/MobileNavDrawer';
@@ -52,9 +53,9 @@ export default function Home() {
           <GooeyNav links={homeNavLinks} />
           <div className="nav-actions">
             <div className="lang-select" role="group" aria-label="Sélection de la langue">
-              <button className="lang-btn active" data-lang="fr" aria-pressed="true">FR</button>
-              <button className="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-              <button className="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+              <button className="lang-btn active" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
+              <button className="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+              <button className="lang-btn" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
             </div>
             <a href="#contact" className="btn btn--secondary">Nous contacter</a>
             <a href="#inscription" className="btn btn--primary">S'inscrire</a>
@@ -115,9 +116,9 @@ export default function Home() {
         <section id="presentation" className="section presentation-section" aria-labelledby="presentation-title">
           <div className="container">
             <div className="presentation-grid grid-12">
-              <div className="presentation-content" style={{ gridColumn: '1 / 8' }} data-reveal>
+              <div className="presentation-content" style={{ gridColumn: '1 / 8' }} data-flow>
                 <header className="section-header">
-                  <h2 id="presentation-title" className="section-head">Le Collège Saint-Jean</h2>
+                  <h2 id="presentation-title" className="section-head" data-flow>Le Collège Saint-Jean</h2>
                   <p className="section-lead lead">Plus de 50 ans d'engagement au service de la réussite de chaque élève.</p>
                 </header>
                 <div className="presentation-text">
@@ -125,7 +126,7 @@ export default function Home() {
                   <p>Notre établissement s'inscrit dans une démarche éducative globale : transmission de savoirs solides, développement de l'esprit critique, éducation à la citoyenneté et ouverture au monde. Chaque jeune bénéficie d'un accompagnement personnalisé pour révéler tout son potentiel.</p>
                   <p>La devise de l'école — <strong>Travail, Discipline, Prière</strong> — guide l'action quotidienne de toute la communauté éducative. Elle se décline en six valeurs fondamentales qui structurent la vie du collège.</p>
                 </div>
-                <div className="presentation-stats" role="list" aria-label="Chiffres clés" data-reveal>
+                <div className="presentation-stats" role="list" aria-label="Chiffres clés" data-flow>
                   <div className="stat" role="listitem">
                     <span className="stat-number">600+</span>
                     <span className="stat-label">élèves accueillis</span>
@@ -320,7 +321,7 @@ export default function Home() {
               <li><a href="#accessibilite">Accessibilité</a></li>
               <li><a href="#plan-site">Plan du site</a></li>
             </ul>
-            <p className="footer-copy">© 2025 Collège Saint-Jean. Tous droits réservés.</p>
+            <p className="footer-copy">© <DynamicYear /> Collège Saint-Jean. Tous droits réservés.</p>
           </nav>
         </div>
         <div className="footer-credits" data-credits>

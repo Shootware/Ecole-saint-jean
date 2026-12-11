@@ -13,36 +13,87 @@ const folderItems = [
 /**
  * Menu "dossier" déroulant : remplace le simple lien "En savoir plus…"
  * et regroupe les pages liées (projet éducatif, valeurs, directeur).
- * Se ferme au clic extérieur et à Échap.
+ * Accessible : navigation clavier (Flèches, Home, End, Échap), focus trap, ARIA menu.
  */
 export default function FolderMenu() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const [focusedIndex, setFocusedIndex] = useState(-1);
+
+  const closeMenu = () => {
+    setOpen(false);
+    setFocusedIndex(-1);
+    triggerRef.current?.focus();
+  };
+
+  const handleTriggerKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setOpen(true);
+      setFocusedIndex(e.key === 'ArrowDown' ? 0 : folderItems.length - 1);
+    } else if (e.key === 'Escape') {
+      closeMenu();
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setOpen(!open);
+    }
+  };
+
+  const handleItemKeyDown = (e: React.KeyboardEvent, index: number) => {
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        setFocusedIndex((i) => (i + 1) % folderItems.length);
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        setFocusedIndex((i) => (i - 1 + folderItems.length) % folderItems.length);
+        break;
+      case 'Home':
+        e.preventDefault();
+        setFocusedIndex(0);
+        break;
+      case 'End':
+        e.preventDefault();
+        setFocusedIndex(folderItems.length - 1);
+        break;
+      case 'Escape':
+        closeMenu();
+        break;
+      case 'Tab':
+        closeMenu();
+        break;
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) closeMenu();
     };
     document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKey);
-    };
+    return () => document.removeEventListener('mousedown', onPointerDown);
   }, [open]);
+
+  useEffect(() => {
+    if (focusedIndex >= 0 && itemRefs.current[focusedIndex]) {
+      itemRefs.current[focusedIndex]?.focus();
+    }
+  }, [focusedIndex]);
 
   return (
     <div className="folder" ref={rootRef}>
       <button
         type="button"
+        ref={triggerRef}
         className={open ? 'folder-trigger director-readmore is-open' : 'folder-trigger director-readmore'}
         aria-expanded={open}
-        aria-haspopup="true"
+        aria-haspopup="menu"
+        aria-controls="folder-panel"
         onClick={() => setOpen((o) => !o)}
+        onKeyDown={handleTriggerKeyDown}
       >
         En savoir plus sur notre projet éducatif
         <svg
@@ -60,9 +111,23 @@ export default function FolderMenu() {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      <div className={open ? 'folder-panel is-open' : 'folder-panel'} role="menu" aria-label="En savoir plus sur le collège">
-        {folderItems.map((item) => (
-          <a key={item.href} href={item.href} className="folder-item" role="menuitem" onClick={() => setOpen(false)}>
+      <div
+        id="folder-panel"
+        className={open ? 'folder-panel is-open' : 'folder-panel'}
+        role="menu"
+        aria-label="En savoir plus sur le collège"
+      >
+        {folderItems.map((item, index) => (
+          <a
+            key={item.href}
+            ref={(el) => { itemRefs.current[index] = el; }}
+            href={item.href}
+            className="folder-item"
+            role="menuitem"
+            tabIndex={open ? 0 : -1}
+            onClick={() => closeMenu()}
+            onKeyDown={(e) => handleItemKeyDown(e, index)}
+          >
             <span className="folder-item-label">{item.label}</span>
             <span className="folder-item-desc">{item.desc}</span>
           </a>

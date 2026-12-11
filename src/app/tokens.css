@@ -55,9 +55,9 @@
   --color-info-soft: oklch(94% 0.025 256);
   --color-info-ink: oklch(28% 0.11 260);
 
-  /* --- POLICES : 2 UNIQUEMENT (Syne display + DM Sans body) --- */
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* --- POLICES : Montserrat pour display et body --- */
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 
   /* --- POIDS & TRACKING --- */
   --font-weight-light: 300;

@@ -198,7 +198,7 @@ export default function ActualitesPage() {
             <p className="page-cta-text">Recevez nos actualités directement dans votre boîte mail chaque mois.</p>
             <form className="newsletter-form" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-md)', justifyContent: 'center', marginTop: 'var(--space-xl)', maxWidth: '480px', width: '100%' }}>
               <label htmlFor="email-newsletter" className="visually-hidden">Votre email</label>
-              <input type="email" id="email-newsletter" name="email" placeholder="votre@email.fr" required className="form-input" style={{ flex: 1, minWidth: '240px', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
+              <input type="email" id="email-newsletter" name="email" placeholder="votre@email.fr" required autoComplete="email" className="form-input" style={{ flex: 1, minWidth: '240px', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
               <button type="submit" className="btn btn--primary" style={{ whiteSpace: 'nowrap' }}>
                 S'abonner
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginLeft: 'var(--space-xs)' }}><path d="M5 12h14M12 5l7 7-7 7"/></svg>

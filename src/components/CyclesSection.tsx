@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
+import Lightbox from './Lightbox';
 
 interface Cycle {
   id: string;
@@ -84,10 +86,12 @@ const cycles: Cycle[] = [
 ];
 
 export default function CyclesSection() {
+  const [openItem, setOpenItem] = useState<Cycle | null>(null);
+
   return (
     <section id="cycles" className="section cycles-section" aria-labelledby="cycles-title">
       <div className="container">
-        <header className="section-header" data-reveal>
+        <header className="section-header" data-flow>
           <h2 id="cycles-title" className="section-head">Nos cycles d\'enseignement</h2>
           <p className="section-lead lead">Quatre années structurantes, des parcours adaptés à chaque profil, un même objectif : la réussite de tous.</p>
         </header>
@@ -97,43 +101,34 @@ export default function CyclesSection() {
             <article
               key={cycle.id}
               className="cycle-card card"
-              style={{ gridColumn: 'span 3' }}
-              data-reveal
-              data-reveal-delay={index * 100}
+              style={{ gridColumn: 'span 3', animationDelay: `${index * 120}ms` }}
+              data-flow
             >
               <div className="cycle-card-image">
                 <Image
                   src={cycle.image}
                   alt={cycle.alt}
-                  width={400}
-                  height={240}
+                  width={1600}
+                  height={1200}
                   loading="lazy"
-                  sizes="(max-width: 900px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                  sizes="(max-width: 900px) 100vw, (max-width: 1100px) 50vw, 33vw"
                   className="cycle-img"
                 />
               </div>
-              <div className="cycle-card-content">
-                <div className="cycle-card-header">
-                  <span className="cycle-tag badge badge--primary">{cycle.subtitle}</span>
-                  <h3 className="cycle-card-title">{cycle.title}</h3>
-                </div>
-                <p className="cycle-card-desc">{cycle.description}</p>
-                <ul className="cycle-features" role="list">
-                  {cycle.features.map((feature, i) => (
-                    <li key={i} className="cycle-feature">
-                      <svg className="feature-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" width="16" height="16">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a href={cycle.link} className="cycle-link btn btn--ghost">
-                  {cycle.linkLabel}
+              <div className="cycle-card-overlay">
+                <span className="cycle-tag badge badge--primary">{cycle.subtitle}</span>
+                <h3 className="cycle-card-title">{cycle.title}</h3>
+                <button
+                  className="cycle-expand-btn btn btn--ghost btn--sm"
+                  onClick={() => setOpenItem(cycle)}
+                  aria-label={`Voir les détails de ${cycle.title}`}
+                >
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                </a>
+                  <span>Détails</span>
+                </button>
               </div>
             </article>
           ))}
@@ -147,6 +142,19 @@ export default function CyclesSection() {
             </svg>
           </a>
         </div>
+
+        <Lightbox
+          isOpen={!!openItem}
+          onClose={() => setOpenItem(null)}
+          title={openItem?.title ?? ''}
+          subtitle={openItem?.subtitle}
+          image={openItem?.image ?? ''}
+          alt={openItem?.alt ?? ''}
+          description={openItem?.description ?? ''}
+          features={openItem?.features ?? []}
+          link={openItem?.link}
+          linkLabel={openItem?.linkLabel}
+        />
       </div>
     </section>
   );

@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
+import Lightbox from './Lightbox';
 
 interface Infrastructure {
   id: string;
@@ -113,14 +115,9 @@ const infrastructures: Infrastructure[] = [
   },
 ];
 
-const accentStyles: Record<Infrastructure['accentColor'], string> = {
-  primary: 'var(--color-accent)',
-  success: 'var(--color-success)',
-  warning: 'var(--color-warning)',
-  info: 'var(--color-info)',
-};
-
 export default function InfrastructuresSection() {
+  const [openItem, setOpenItem] = useState<Infrastructure | null>(null);
+
   return (
     <section id="infrastructures" className="section infrastructures-section" aria-labelledby="infra-title">
       <div className="container">
@@ -142,33 +139,27 @@ export default function InfrastructuresSection() {
                 <Image
                   src={infra.image}
                   alt={infra.alt}
-                  width={500}
-                  height={300}
+                  width={1200}
+                  height={900}
                   loading="lazy"
-                  sizes="(max-width: 900px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  sizes="(max-width: 900px) 100vw, (max-width: 1100px) 50vw, 25vw"
                   className="infra-img"
                 />
                 <div className={`infra-accent-bar infra-accent--${infra.accentColor}`} aria-hidden="true" />
               </div>
-              <div className="infra-card-content">
+              <div className="infra-card-overlay">
                 <h3 className="infra-card-title">{infra.title}</h3>
-                <p className="infra-card-desc">{infra.description}</p>
-                <ul className="infra-features" role="list">
-                  {infra.features.map((feature, i) => (
-                    <li key={i} className="infra-feature">
-                      <svg className="feature-dot" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" width="8" height="8">
-                        <circle cx="4" cy="4" r="4" />
-                      </svg>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a href={infra.link} className="infra-link btn btn--outline">
-                  {infra.linkLabel}
+                <button
+                  className="infra-expand-btn btn btn--ghost btn--sm"
+                  onClick={() => setOpenItem(infra)}
+                  aria-label={`Voir les détails de ${infra.title}`}
+                >
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                </a>
+                  <span>Détails</span>
+                </button>
               </div>
             </article>
           ))}
@@ -183,6 +174,19 @@ export default function InfrastructuresSection() {
             </svg>
           </a>
         </div>
+
+        <Lightbox
+          isOpen={!!openItem}
+          onClose={() => setOpenItem(null)}
+          title={openItem?.title ?? ''}
+          image={openItem?.image ?? ''}
+          alt={openItem?.alt ?? ''}
+          description={openItem?.description ?? ''}
+          features={openItem?.features ?? []}
+          link={openItem?.link}
+          linkLabel={openItem?.linkLabel}
+          accentColor={openItem?.accentColor}
+        />
       </div>
     </section>
   );

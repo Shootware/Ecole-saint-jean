@@ -155,7 +155,7 @@ export default function ContactPage() {
               <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--gap-columns)', marginBottom: 'var(--space-lg)' }}>
                 <div className="form-group">
                   <label htmlFor="contact-civilite" className="form-label" style={{ display: 'block', marginBottom: 'var(--space-xs)', fontWeight: '500', fontSize: 'var(--text-sm)', color: 'var(--color-ink)' }}>Civilité</label>
-                  <select id="contact-civilite" name="civilite" className="form-select" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }}>
+                  <select id="contact-civilite" name="civilite" autoComplete="honorific-prefix" className="form-select" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }}>
                     <option value="">— Choisir —</option>
                     <option value="mr">Monsieur</option>
                     <option value="mme">Madame</option>
@@ -164,7 +164,7 @@ export default function ContactPage() {
                 </div>
                 <div className="form-group">
                   <label htmlFor="contact-sujet" className="form-label" style={{ display: 'block', marginBottom: 'var(--space-xs)', fontWeight: '500', fontSize: 'var(--text-sm)', color: 'var(--color-ink)' }}>Sujet</label>
-                  <select id="contact-sujet" name="sujet" className="form-select" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }}>
+                  <select id="contact-sujet" name="sujet" autoComplete="off" className="form-select" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }}>
                     <option value="">— Choisir —</option>
                     <option value="inscription">Inscription / Admission</option>
                     <option value="visite">Demande de visite / RDV</option>
@@ -178,21 +178,21 @@ export default function ContactPage() {
               <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--gap-columns)', marginBottom: 'var(--space-lg)' }}>
                 <div className="form-group">
                   <label htmlFor="contact-nom" className="form-label" style={{ display: 'block', marginBottom: 'var(--space-xs)', fontWeight: '500', fontSize: 'var(--text-sm)', color: 'var(--color-ink)' }}>Nom <span style={{ color: 'var(--color-error)' }}>*</span></label>
-                  <input type="text" id="contact-nom" name="nom" required className="form-input" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
+                  <input type="text" id="contact-nom" name="nom" required autoComplete="family-name" className="form-input" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
                 </div>
                 <div className="form-group">
                   <label htmlFor="contact-prenom" className="form-label" style={{ display: 'block', marginBottom: 'var(--space-xs)', fontWeight: '500', fontSize: 'var(--text-sm)', color: 'var(--color-ink)' }}>Prénom <span style={{ color: 'var(--color-error)' }}>*</span></label>
-                  <input type="text" id="contact-prenom" name="prenom" required className="form-input" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
+                  <input type="text" id="contact-prenom" name="prenom" required autoComplete="given-name" className="form-input" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
                 </div>
               </div>
               <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--gap-columns)', marginBottom: 'var(--space-lg)' }}>
                 <div className="form-group">
                   <label htmlFor="contact-email" className="form-label" style={{ display: 'block', marginBottom: 'var(--space-xs)', fontWeight: '500', fontSize: 'var(--text-sm)', color: 'var(--color-ink)' }}>Email <span style={{ color: 'var(--color-error)' }}>*</span></label>
-                  <input type="email" id="contact-email" name="email" required className="form-input" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
+                  <input type="email" id="contact-email" name="email" required autoComplete="email" className="form-input" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
                 </div>
                 <div className="form-group">
                   <label htmlFor="contact-telephone" className="form-label" style={{ display: 'block', marginBottom: 'var(--space-xs)', fontWeight: '500', fontSize: 'var(--text-sm)', color: 'var(--color-ink)' }}>Téléphone</label>
-                  <input type="tel" id="contact-telephone" name="telephone" className="form-input" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
+                  <input type="tel" id="contact-telephone" name="telephone" autoComplete="tel" className="form-input" style={{ width: '100%', padding: 'var(--space-sm) var(--space-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-base)', background: 'var(--color-surface)', color: 'var(--color-ink)' }} />
                 </div>
               </div>
               <div className="form-group" style={{ marginBottom: 'var(--space-lg)' }}>
