@@ -18,7 +18,7 @@ Ce document référence tous les skills installés dans `~/.claude/skills/` et e
 ---
 
 ## 🎯 Workflows Recommandés
-
+  
 ### 1. Nouveau design / landing page
 ```bash
 # 1. Contexte produit

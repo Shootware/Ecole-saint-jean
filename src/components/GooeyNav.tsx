@@ -15,7 +15,9 @@ export default function GooeyNav({ links, label = 'Navigation principale' }: { l
   const linkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const [active, setActive] = useState<number | null>(null);
   const [blob, setBlob] = useState({ left: 0, width: 0, opacity: 0 });
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false
+  );
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -181,4 +181,4 @@ Produis :
 - Ne modifie pas les variables d'environnement.
 - Ne commence pas le développement.
 
-Cette étape doit produire une architecture documentée, réaliste et validable avant toute implémentation.
+Cette étape doit produire une architecture documentée, réaliste et validable avant toute implémentation. 

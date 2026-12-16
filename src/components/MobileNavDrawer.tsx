@@ -34,11 +34,9 @@ export default function MobileNavDrawer({
     const drawer = drawerRef.current;
     if (!drawer) return;
 
-    // Set inert on main content to trap focus properly
+    // Set inert on main content only (not header — hamburger must stay accessible)
     const mainContent = document.getElementById('main-content');
-    const header = document.querySelector('header[role="banner"]');
     mainContent?.setAttribute('inert', '');
-    header?.setAttribute('inert', '');
 
     // Focus first focusable element
     const focusable = drawer.querySelectorAll<HTMLElement>(
@@ -71,7 +69,6 @@ export default function MobileNavDrawer({
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
       mainContent?.removeAttribute('inert');
-      header?.removeAttribute('inert');
       previousActiveElement.current?.focus();
     };
   }, [isOpen, onClose]);

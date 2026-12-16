@@ -63,6 +63,7 @@ export default function FolderMenu() {
         closeMenu();
         break;
       case 'Tab':
+        e.preventDefault();
         closeMenu();
         break;
     }

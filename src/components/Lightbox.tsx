@@ -40,30 +40,44 @@ export default function Lightbox({
 }: LightboxProps) {
   const lightboxRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const focusableCacheRef = useRef<HTMLElement[]>([]);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (isOpen) {
       previousFocusRef.current = document.activeElement as HTMLElement;
       document.body.style.overflow = 'hidden';
-      lightboxRef.current?.focus();
+      // Cache focusable elements for stable focus trap
+      const focusable = lightboxRef.current?.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      focusableCacheRef.current = focusable ? Array.from(focusable) : [];
+      // Focus first focusable element (close button) per ARIA dialog pattern
+      focusableCacheRef.current[0]?.focus();
     } else {
       document.body.style.overflow = '';
       previousFocusRef.current?.focus();
     }
     return () => {
       document.body.style.overflow = '';
+      // Restore focus on unmount while open (route change, etc.)
+      if (isOpen) {
+        previousFocusRef.current?.focus();
+      }
     };
   }, [isOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
       if (e.key === 'Tab') {
-        const focusable = lightboxRef.current?.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (!focusable?.length) return;
+        const focusable = focusableCacheRef.current;
+        if (!focusable.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (e.shiftKey && document.activeElement === first) {
@@ -77,7 +91,7 @@ export default function Lightbox({
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -90,6 +104,7 @@ export default function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
+      aria-describedby="lightbox-desc"
     >
       <div
         ref={lightboxRef}
@@ -125,7 +140,7 @@ export default function Lightbox({
             <h2 id="lightbox-title" className="lightbox-title">{title}</h2>
           </header>
 
-          <p className="lightbox-description">{description}</p>
+          <p id="lightbox-desc" className="lightbox-description">{description}</p>
 
           {features.length > 0 && (
             <ul className="lightbox-features" role="list">

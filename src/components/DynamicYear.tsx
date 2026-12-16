@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 
 /**
  * Dynamic year component — avoids Next.js prerender error with new Date()
- * Renders build year initially, then updates to current year on client.
+ * Uses suppressHydrationWarning since year mismatch is benign and self-correcting on client.
+ * Year is initialized to a safe fallback (2025) during prerender, then updated on mount.
  */
 export default function DynamicYear() {
   const [year, setYear] = useState(2025);
@@ -13,5 +14,5 @@ export default function DynamicYear() {
     setYear(new Date().getFullYear());
   }, []);
 
-  return <span>{year}</span>;
+  return <span suppressHydrationWarning>{year}</span>;
 }

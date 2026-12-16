@@ -20,26 +20,20 @@ export default function SimpleNav() {
     <>
       <header className="nav" role="banner">
         <div className="container nav-inner">
-          <a href="/" className="wordmark" aria-label="Collège Saint-Jean — Accueil">
+          <a href="/" className="wordmark wordmark--large" aria-label="Collège Saint-Jean — Accueil">
             <Image
-              className="wordmark-logo"
+              className="wordmark-logo wordmark-logo--xlarge"
               src="/images/logo-ecole-saint-jean.webp"
               alt=""
               aria-hidden="true"
-              width={44}
-              height={44}
+              width={120}
+              height={120}
               priority
             />
-            <span>Collège Saint-Jean</span>
           </a>
           <GooeyNav links={pageNavLinks} label="Navigation des pages" />
           <div className="nav-actions">
-            <div className="lang-select" role="group" aria-label="Sélection de la langue">
-              <button className="lang-btn active" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
-              <button className="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
-              <button className="lang-btn" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
-            </div>
-            <a href="/" className="btn btn--secondary">Retour à l'accueil</a>
+            <a href="/contact" className="btn btn--primary">Contact & Inscription</a>
           </div>
           <button
             className="nav-hamburger"
