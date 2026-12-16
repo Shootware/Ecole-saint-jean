@@ -94,9 +94,8 @@ export default function ActualitesSection() {
             <article
               key={actu.id}
               className="actualite-card card card--elevated"
-              style={{ gridColumn: 'span 3' } as React.CSSProperties}
+              style={{ animationDelay: `${index * 100}ms` } as React.CSSProperties}
               data-reveal
-              data-reveal-delay={index * 100}
             >
               <div className="actualite-image">
                 <Image
@@ -143,7 +142,7 @@ export default function ActualitesSection() {
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </a>
-          <a href="/evenements" className="btn btn--outline btn--lg" style={{ marginLeft: 'var(--space-md)' }}>
+          <a href="/evenements" className="btn btn--outline btn--lg">
             Calendrier des événements
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />

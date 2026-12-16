@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 
 interface GalerieImage {
   src: string;
@@ -85,41 +85,95 @@ const galerieImages: GalerieImage[] = [
   },
 ];
 
-const categories = ['Toutes', ...Array.from(new Set(galerieImages.map(img => img.category)))];
-
 export default function GalerieSection() {
-  const [activeCategory, setActiveCategory] = useState('Toutes');
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const filteredImages = activeCategory === 'Toutes'
-    ? galerieImages
-    : galerieImages.filter(img => img.category === activeCategory);
+  const totalImages = galerieImages.length;
 
-  const openLightbox = (index: number) => {
+  const goToSlide = useCallback((index: number) => {
+    setCurrentIndex((index + totalImages) % totalImages);
+  }, [totalImages]);
+
+  const nextSlide = useCallback(() => {
+    goToSlide(currentIndex + 1);
+  }, [currentIndex, goToSlide]);
+
+  const prevSlide = useCallback(() => {
+    goToSlide(currentIndex - 1);
+  }, [currentIndex, goToSlide]);
+
+  const openLightbox = useCallback((index: number) => {
     setLightboxIndex(index);
     setLightboxOpen(true);
     document.body.style.overflow = 'hidden';
-  };
+    if (autoplayTimerRef.current) {
+      clearInterval(autoplayTimerRef.current);
+      autoplayTimerRef.current = null;
+    }
+  }, []);
 
-  const closeLightbox = () => {
+  const closeLightbox = useCallback(() => {
     setLightboxOpen(false);
     document.body.style.overflow = '';
+    setIsAutoPlaying(true);
+  }, []);
+
+  const navigateLightbox = useCallback((direction: number) => {
+    setLightboxIndex((prev) => (prev + direction + totalImages) % totalImages);
+  }, [totalImages]);
+
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (lightboxOpen) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+    } else {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    }
+  }, [lightboxOpen, closeLightbox, navigateLightbox, prevSlide, nextSlide]);
+
+  useEffect(() => {
+    if (isAutoPlaying && !lightboxOpen) {
+      autoplayTimerRef.current = setInterval(nextSlide, 5000);
+    }
+    return () => {
+      if (autoplayTimerRef.current) {
+        clearInterval(autoplayTimerRef.current);
+      }
+    };
+  }, [isAutoPlaying, lightboxOpen, nextSlide]);
+
+  const handleMouseEnter = () => setIsAutoPlaying(false);
+  const handleMouseLeave = () => setIsAutoPlaying(true);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.touches[0].clientX);
+    setIsAutoPlaying(false);
   };
 
-  const navigateLightbox = (direction: number) => {
-    setLightboxIndex((prev) => (prev + direction + filteredImages.length) % filteredImages.length);
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStart === null) return;
+    const touchEnd = e.changedTouches[0].clientX;
+    const diff = touchStart - touchEnd;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) nextSlide();
+      else prevSlide();
+    }
+    setTouchStart(null);
+    setIsAutoPlaying(true);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!lightboxOpen) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') navigateLightbox(-1);
-    if (e.key === 'ArrowRight') navigateLightbox(1);
-  };
+  const currentImage = galerieImages[currentIndex];
+  const lightboxImage = galerieImages[lightboxIndex];
 
   if (lightboxOpen) {
-    const current = filteredImages[lightboxIndex];
     return (
       <div
         className="lightbox-overlay"
@@ -127,7 +181,7 @@ export default function GalerieSection() {
         onKeyDown={handleKeyDown}
         role="dialog"
         aria-modal="true"
-        aria-label={`Agrandissement : ${current.title}`}
+        aria-label={`Agrandissement : ${lightboxImage.title}`}
       >
         <button
           className="lightbox-close"
@@ -159,8 +213,8 @@ export default function GalerieSection() {
         </button>
         <div className="lightbox-content">
           <Image
-            src={current.src}
-            alt={current.alt}
+            src={lightboxImage.src}
+            alt={lightboxImage.alt}
             width={1200}
             height={800}
             className="lightbox-img"
@@ -168,11 +222,11 @@ export default function GalerieSection() {
             sizes="(max-width: 600px) 95vw, 90vw"
           />
           <div className="lightbox-caption">
-            <span className="lightbox-category">{current.category}</span>
-            <h3 className="lightbox-title">{current.title}</h3>
+            <span className="lightbox-category">{lightboxImage.category}</span>
+            <h3 className="lightbox-title">{lightboxImage.title}</h3>
           </div>
           <div className="lightbox-counter">
-            {lightboxIndex + 1} / {filteredImages.length}
+            {lightboxIndex + 1} / {totalImages}
           </div>
         </div>
       </div>
@@ -184,66 +238,94 @@ export default function GalerieSection() {
       <div className="container">
         <header className="section-header" data-reveal>
           <h2 id="galerie-title" className="section-head">Galerie photos</h2>
-          <p className="section-lead lead">Découvrez la vie du collège à travers une sélection d\'images représentatives.</p>
+          <p className="section-lead lead">Découvrez la vie du collège à travers une sélection d'images représentatives.</p>
         </header>
 
-        <div className="galerie-filters" role="group" aria-label="Filtrer par catégorie" data-reveal>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={`galerie-filter-btn btn ${activeCategory === cat ? 'btn--primary' : 'btn--outline'}`}
-              onClick={() => setActiveCategory(cat)}
-              aria-pressed={activeCategory === cat}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <div className="galerie-grid grid-12" role="list" aria-label="Photos de la galerie">
-          {filteredImages.map((img, index) => (
-            <article
-              key={`${img.src}-${index}`}
-              className="galerie-item card"
-              style={{ gridColumn: 'span 3' }}
-              role="listitem"
-              data-reveal
-              data-reveal-delay={index * 50}
-              onClick={() => openLightbox(index)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  openLightbox(index);
-                }
-              }}
-              tabIndex={0}
-            >
-              <div className="galerie-image-wrapper">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  width={800}
-                  height={520}
-                  loading="lazy"
-                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1100px) 50vw, 25vw"
-                  className="galerie-img"
-                />
-                <div className="galerie-overlay">
-                  <span className="galerie-zoom-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                    </svg>
-                  </span>
+        <div
+          className="galerie-carousel"
+          ref={carouselRef}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onKeyDown={handleKeyDown}
+          role="region"
+          aria-label="Carrousel de la galerie photos"
+          tabIndex={0}
+        >
+          <div className="galerie-track" style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
+            {galerieImages.map((img, index) => (
+              <article
+                key={img.src}
+                className="galerie-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} sur ${totalImages}`}
+              >
+                <div className="galerie-image-wrapper">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    width={1200}
+                    height={800}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    priority={index === 0}
+                    sizes="(max-width: 600px) 100vw, (max-width: 1100px) 90vw, 1200px"
+                    className="galerie-img"
+                  />
                 </div>
-              </div>
-              <div className="galerie-caption">
-                <span className="galerie-category badge badge--outline">{img.category}</span>
-                <h3 className="galerie-title">{img.title}</h3>
-              </div>
-            </article>
-          ))}
+                <div className="galerie-caption-overlay">
+                  <span className="galerie-category badge badge--outline">{img.category}</span>
+                  <h3 className="galerie-title">{img.title}</h3>
+                </div>
+                <button
+                  className="galerie-expand-btn btn btn--ghost btn--sm"
+                  onClick={() => openLightbox(index)}
+                  aria-label={`Agrandir : ${img.title}`}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <span>Agrandir</span>
+                </button>
+              </article>
+            ))}
+          </div>
+
+          <button
+            className="galerie-nav galerie-prev"
+            onClick={prevSlide}
+            aria-label="Image précédente"
+            disabled={!isAutoPlaying}
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            className="galerie-nav galerie-next"
+            onClick={nextSlide}
+            aria-label="Image suivante"
+            disabled={!isAutoPlaying}
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+
+          <div className="galerie-indicators" role="tablist" aria-label="Navigation du carrousel">
+            {galerieImages.map((_, index) => (
+              <button
+                key={index}
+                className={`galerie-indicator ${index === currentIndex ? 'is-active' : ''}`}
+                onClick={() => goToSlide(index)}
+                role="tab"
+                aria-selected={index === currentIndex}
+                aria-label={`Aller à l'image ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="galerie-cta" data-reveal>

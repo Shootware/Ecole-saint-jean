@@ -12,7 +12,6 @@ import GalerieSection from '@/components/GalerieSection';
 import HeroSection from '@/components/HeroSection';
 import PresentationSection from '@/components/PresentationSection';
 import DirectorSection from '@/components/DirectorSection';
-import ValuesSection from '@/components/ValuesSection';
 import CTAFinalSection from '@/components/CTAFinalSection';
 
 const homeNavLinks: NavLinkItem[] = [
@@ -79,8 +78,6 @@ export default function Home() {
         {/* E. INFRASTRUCTURES */}
         <InfrastructuresSection />
 
-        <ValuesSection />
-
         {/* G. ACTUALITÉS & ÉVÉNEMENTS */}
         <ActualitesSection />
 
@@ -144,3 +141,5 @@ export default function Home() {
     </>
   );
 }
+
+

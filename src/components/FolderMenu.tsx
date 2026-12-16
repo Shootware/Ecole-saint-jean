@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 
 const folderItems = [
   { href: '/projet-educatif', label: 'Projet éducatif', desc: 'Vision, mission et valeurs fondamentales' },
-  { href: '/#valeurs', label: 'Nos valeurs', desc: 'Respect, responsabilité, curiosité, solidarité' },
   { href: '/mot-du-directeur', label: 'Mot du directeur', desc: 'Le message complet de Jean-Marc Dubois' },
   { href: '/mot-du-directeur#biographie', label: 'Biographie', desc: 'La vie de notre directeur' },
   { href: '/mot-du-directeur#parcours', label: 'Parcours', desc: 'Son expérience au service de l’éducation' },
@@ -137,3 +136,4 @@ export default function FolderMenu() {
     </div>
   );
 }
+

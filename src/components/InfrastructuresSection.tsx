@@ -131,7 +131,6 @@ export default function InfrastructuresSection() {
             <article
               key={infra.id}
               className="infra-card card card--elevated"
-              style={{ gridColumn: 'span 4' } as React.CSSProperties}
               data-reveal
               data-reveal-delay={index * 100}
             >
@@ -142,7 +141,7 @@ export default function InfrastructuresSection() {
                   width={1200}
                   height={900}
                   loading="lazy"
-                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1100px) 50vw, 25vw"
+                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1100px) 33vw, 25vw"
                   className="infra-img"
                 />
                 <div className={`infra-accent-bar infra-accent--${infra.accentColor}`} aria-hidden="true" />
