@@ -91,7 +91,7 @@ export default function CyclesSection() {
   return (
     <section id="cycles" className="section cycles-section" aria-labelledby="cycles-title">
       <div className="container">
-        <header className="section-header" data-flow>
+        <header className="section-header" data-reveal data-direction="bottom">
           <h2 id="cycles-title" className="section-head">Nos cycles d\'enseignement</h2>
           <p className="section-lead lead">Quatre années structurantes, des parcours adaptés à chaque profil, un même objectif : la réussite de tous.</p>
         </header>
@@ -101,8 +101,9 @@ export default function CyclesSection() {
             <article
               key={cycle.id}
               className="cycle-card card"
-              style={{ animationDelay: `${index * 120}ms` }}
-              data-flow
+              data-reveal
+              data-direction={index % 2 === 0 ? 'left' : 'right'}
+              style={{ '--delay': `${index * 120}ms` } as React.CSSProperties}
             >
               <div className="cycle-card-image">
                 <Image
@@ -134,7 +135,7 @@ export default function CyclesSection() {
           ))}
         </div>
 
-        <div className="cycles-cta" data-reveal>
+        <div className="cycles-cta" data-reveal data-direction="bottom">
           <a href="/enseignement" className="btn btn--secondary btn--lg">
             Voir l\'ensemble de l\'offre pédagogique
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

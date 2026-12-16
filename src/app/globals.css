@@ -233,15 +233,71 @@ main > .section { z-index: 2; }
 .director-cta:active { transform: translateY(0); box-shadow: var(--shadow-card); }
 .director-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
-/* ===== SCROLL REVEAL — Désactivé (visible immédiatement) ===== */
-/* Les animations scroll-driven ont été retirées sur demande.
-   Tous les éléments [data-reveal], [data-flow] sont visibles par défaut. */
-[data-reveal], [data-flow] { opacity: 1; transform: none; filter: none; }
-.director-text, .director-photo { opacity: 1; transform: translateY(0); }
+/* ===== SCROLL REVEAL — Animations rapides au scroll ===== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: reveal-rise 0.5s var(--ease-out) forwards;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
 
-/* Les keyframes sont conservées au cas où, mais non utilisées */
-@keyframes reveal-rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes flow-in { from { opacity: 0; transform: translateY(36px); filter: blur(8px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+[data-reveal][data-direction="left"] {
+  transform: translateX(-32px);
+  animation-name: reveal-left;
+}
+
+[data-reveal][data-direction="right"] {
+  transform: translateX(32px);
+  animation-name: reveal-right;
+}
+
+[data-reveal][data-direction="bottom"] {
+  transform: translateY(32px);
+  animation-name: reveal-rise;
+}
+
+[data-reveal][data-direction="top"] {
+  transform: translateY(-32px);
+  animation-name: reveal-fall;
+}
+
+[data-reveal][data-direction="scale"] {
+  transform: scale(0.92);
+  animation-name: reveal-scale;
+}
+
+[data-reveal][data-direction="blur"] {
+  transform: translateY(24px);
+  filter: blur(6px);
+  animation-name: reveal-blur;
+}
+
+@keyframes reveal-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes reveal-left { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes reveal-right { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes reveal-fall { from { opacity: 0; transform: translateY(-32px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes reveal-scale { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes reveal-blur { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+
+/* Délais via CSS custom property --delay (en ms) */
+[data-reveal][style*="--delay"] {
+  animation-delay: calc(var(--delay) * 1ms);
+}
+
+/* Fallback pour navigateurs sans scroll-driven animations */
+@supports not (animation-timeline: view()) {
+  [data-reveal] { opacity: 1; transform: none; filter: none; animation: none; }
+  .reveal-visible[data-reveal] {
+    animation: reveal-rise 0.5s var(--ease-out) forwards;
+  }
+  .reveal-visible[data-reveal][data-direction="left"] { animation-name: reveal-left; }
+  .reveal-visible[data-reveal][data-direction="right"] { animation-name: reveal-right; }
+  .reveal-visible[data-reveal][data-direction="bottom"] { animation-name: reveal-rise; }
+  .reveal-visible[data-reveal][data-direction="top"] { animation-name: reveal-fall; }
+  .reveal-visible[data-reveal][data-direction="scale"] { animation-name: reveal-scale; }
+  .reveal-visible[data-reveal][data-direction="blur"] { animation-name: reveal-blur; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .director-photo img { transition: none; }
