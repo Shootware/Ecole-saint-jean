@@ -111,7 +111,7 @@ export default function CyclesSection() {
                   width={1600}
                   height={1200}
                   loading="lazy"
-                  sizes="(max-width: 900px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1100px) 50vw, 33vw"
                   className="cycle-img"
                 />
               </div>

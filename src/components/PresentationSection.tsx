@@ -8,7 +8,7 @@ export default function PresentationSection() {
       <section id="presentation" className="section presentation-section" aria-labelledby="presentation-title">
         <div className="container">
           <div className="presentation-grid grid-12">
-            <div className="presentation-content" style={{ gridColumn: '1 / 8' }} data-flow>
+            <div className="presentation-content" data-flow>
               <header className="section-header">
                 <h2 id="presentation-title" className="section-head" data-flow>Le Collège Saint-Jean</h2>
                 <p className="section-lead lead">Plus de 50 ans d'engagement au service de la réussite de chaque élève.</p>
@@ -57,7 +57,7 @@ export default function PresentationSection() {
                 </svg>
               </a>
             </div>
-            <div className="presentation-image" style={{ gridColumn: '8 / 13' }} data-reveal>
+            <div className="presentation-image" data-reveal>
               <div className="frame grained" data-slot="campus" data-alt="Vue du campus du Collège Saint-Jean">
                 <Image
                   src="/images/saintjeanvueglobale.webp"
@@ -65,7 +65,7 @@ export default function PresentationSection() {
                   width={700}
                   height={560}
                   priority
-                  sizes="(max-width: 1100px) 100vw, 50vw"
+                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 100vw, (max-width: 1100px) 100vw, 50vw"
                   className="presentation-img"
                 />
               </div>

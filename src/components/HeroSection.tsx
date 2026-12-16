@@ -40,8 +40,9 @@ export default function HeroSection() {
                 aria-hidden="true"
                 fill
                 priority={i === 0}
-                sizes="100vw"
+                sizes="(max-width: 900px) 100vw, 100vw"
                 className="hero-carousel-img"
+                style={{ objectFit: 'cover' }}
               />
             </div>
           ))}

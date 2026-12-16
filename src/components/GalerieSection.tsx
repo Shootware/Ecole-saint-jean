@@ -165,7 +165,7 @@ export default function GalerieSection() {
             height={800}
             className="lightbox-img"
             priority
-            sizes="90vw"
+            sizes="(max-width: 600px) 95vw, 90vw"
           />
           <div className="lightbox-caption">
             <span className="lightbox-category">{current.category}</span>
@@ -226,7 +226,7 @@ export default function GalerieSection() {
                   width={800}
                   height={520}
                   loading="lazy"
-                  sizes="(max-width: 900px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1100px) 50vw, 25vw"
                   className="galerie-img"
                 />
                 <div className="galerie-overlay">

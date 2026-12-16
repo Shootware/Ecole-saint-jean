@@ -26,7 +26,7 @@ export default function DirectorSection() {
             </div>
             <div className="director-photo" id="director-photo">
               <div className="frame grained" data-slot="director" data-alt="Portrait du directeur Jean-Marc Dubois">
-                <Image src="/images/directeur.webp" alt="Jean-Marc Dubois, Directeur du Collège Saint-Jean" width={600} height={720} priority sizes="(max-width: 1100px) 100vw, 50vw" />
+                <Image src="/images/directeur.webp" alt="Jean-Marc Dubois, Directeur du Collège Saint-Jean" width={600} height={720} priority sizes="(max-width: 600px) 100vw, (max-width: 900px) 100vw, (max-width: 1100px) 100vw, 50vw" />
               </div>
             </div>
           </div>
