@@ -44,7 +44,7 @@ const cycles: Cycle[] = [
       '3h d\'anglais supplémentaires par semaine',
       'Enseignement d\'histoire-géographie en anglais (DNL)',
       'Échanges et séjours linguistiques européens',
-      'Certification Cambridge / EuroPass',
+      'Certification Cambridge · EuroPass',
     ],
     link: '/enseignement#europeen',
     linkLabel: 'Voir la section européenne',
@@ -57,10 +57,10 @@ const cycles: Cycle[] = [
     image: '/images/eleve-laboratoire.webp',
     alt: 'Élèves en travaux pratiques scientifiques',
     features: [
-      'Latin / Grec (dès la 5e)',
-      'Chinois / Espagnol / Allemand (LV2/LV3)',
-      'Option Arts plastiques / Musique / Théâtre',
-      'Option Sciences & Laboratoire / Informatique',
+      'Latin · Grec (dès la 5e)',
+      'Chinois · Espagnol · Allemand (LV2/LV3)',
+      'Option Arts plastiques · Musique · Théâtre',
+      'Option Sciences & Laboratoire · Informatique',
       'Section Sportive Scolaire (partenariat club)',
     ],
     link: '/enseignement#options',
@@ -77,8 +77,8 @@ const cycles: Cycle[] = [
       'Aide aux devoirs encadrée (soir + mercredi)',
       'Stages de remise à niveau (vacances)',
       'Parcours Avenir : orientation dès la 5e',
-      'Écoute psychologue scolaire / infirmière',
-      'PPRE / PAP / PPS selon besoins',
+      'Écoute psychologue scolaire · infirmière',
+      'PPRE · PAP · PPS selon besoins',
     ],
     link: '/enseignement#accompagnement',
     linkLabel: 'En savoir plus',
@@ -101,7 +101,7 @@ export default function CyclesSection() {
             <article
               key={cycle.id}
               className="cycle-card card"
-              style={{ gridColumn: 'span 3', animationDelay: `${index * 120}ms` }}
+              style={{ animationDelay: `${index * 120}ms` }}
               data-flow
             >
               <div className="cycle-card-image">
