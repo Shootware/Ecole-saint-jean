@@ -37,38 +37,8 @@ body { font-family: var(--font-body); font-size: var(--text-md); line-height: 1.
 /* ===== SECTION BASE ===== */
 .section { position: relative; z-index: 2; background: var(--color-paper); }
 
-/* Sections transparentes quand dans un fond à motif (couvre toutes les variantes de sections) */
-.bg-pattern .section,
-.bg-pattern .director-welcome,
-.bg-pattern .history,
-.bg-pattern .presentation-section,
-.bg-pattern .pe-section,
-.bg-pattern .pe-section--alt,
-.bg-pattern .pe-hero,
-.bg-pattern .pe-cta,
-.bg-pattern .bio-section,
-.bg-pattern .bio-section--alt,
-.bg-pattern .bio-cta,
-.bg-pattern .values-highlight,
-.bg-pattern .cta-final-section,
-.bg-pattern .cycles-section,
-.bg-pattern .infrastructures-section,
-.bg-pattern .page-hero,
-.bg-pattern .page-section,
-.bg-pattern .page-section--alt,
-.bg-pattern .page-cta,
-.bg-pattern .page-cta--newsletter,
-.bg-pattern .infra-grid-section,
-.bg-pattern .cycles-page,
-.bg-pattern .featured-grid,
-.bg-pattern .actu-list,
-.bg-pattern .virtual-tour,
-.bg-pattern .newsletter-form,
-.bg-dots .section,
-.bg-diagonal .section { background: transparent; }
-
-/* Hero du home : fond transparent pour laisser voir le carrousel */
-.bg-pattern .hero { background: transparent; }
+/* Hero du home : fond géré par .hero (bleu nuit), pas par .section */
+.hero { background: var(--color-ink); }
 
 h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); color: var(--color-ink); line-height: 1.0; }
 h1 { font-size: var(--text-display); line-height: 0.92; }
