@@ -33,7 +33,7 @@ const actualites: Actualite[] = [
     category: 'Pédagogie',
     categoryColor: 'success',
     title: 'Section européenne : 100 % de réussite aux certifications Cambridge',
-    excerpt: 'Tous nos élèves de 3e section européenne ont obtenu leur certification B1/B2. Une reconnaissance de l\'excellence de notre parcours linguistique.',
+    excerpt: 'Tous nos élèves de 3e section européenne ont obtenu leur certification B1 – B2. Une reconnaissance de l\'excellence de notre parcours linguistique.',
     date: '15 juillet 2026',
     image: '/images/informatique.webp',
     alt: 'Élèves recevant leurs certificats Cambridge',

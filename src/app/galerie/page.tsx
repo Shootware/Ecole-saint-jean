@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import SimpleNav from '@/components/SimpleNav';
+import MainNav from '@/components/MainNav';
 import GalerieSection from '@/components/GalerieSection';
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ const categories = ['Toutes', 'Pédagogie', 'Sciences', 'CDI', 'Numérique', 'Ca
 export default function GaleriePage() {
   return (
     <>
-      <SimpleNav />
+      <MainNav />
 
       <main id="main-content">
         {/* HERO */}

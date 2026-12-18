@@ -40,7 +40,7 @@ const infrastructures: Infrastructure[] = [
     image: '/images/eleve-labo-2.webp',
     alt: 'Élèves en manipulation au laboratoire de sciences',
     features: [
-      'Postes de travail individuels avec arrivées gaz/eau/électricité',
+      'Postes de travail individuels avec arrivées gaz – eau – électricité',
       'Matériel de mesure numérique (capteurs, microcontrôleurs)',
       'Zone de stockage produits chimiques aux normes',
       'Écrans interactifs pour démonstrations',
@@ -107,7 +107,7 @@ const infrastructures: Infrastructure[] = [
       'Cuisine centrale sur site (produits frais, bio, locaux)',
       'Menus équilibrés validés diététicienne',
       'Self-service à thème (monde, végétarien, fête)',
-      'Espace détente / foyer élèves (jeux, lecture, billard)',
+      'Espace détente – foyer élèves (jeux, lecture, billard)',
     ],
     link: '/infrastructures#restauration',
     linkLabel: 'Voir la restauration',

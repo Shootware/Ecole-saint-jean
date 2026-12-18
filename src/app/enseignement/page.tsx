@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import SimpleNav from '@/components/SimpleNav';
+import MainNav from '@/components/MainNav';
 import CyclesSection from '@/components/CyclesSection';
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function EnseignementPage() {
   return (
     <>
-      <SimpleNav />
+      <MainNav />
 
       <main id="main-content">
         {/* HERO */}

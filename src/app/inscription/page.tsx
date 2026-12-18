@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import SimpleNav from '@/components/SimpleNav';
+import MainNav from '@/components/MainNav';
 
 export const metadata: Metadata = {
   title: 'Inscription — Collège Saint-Jean',
@@ -53,7 +53,7 @@ const bourses = [
 export default function InscriptionPage() {
   return (
     <>
-      <SimpleNav />
+      <MainNav />
 
       <main id="main-content">
         {/* HERO */}

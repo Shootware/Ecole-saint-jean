@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { type NavLinkItem } from '@/components/GooeyNav';
 
 interface MobileNavDrawerProps {
@@ -78,13 +79,13 @@ export default function MobileNavDrawer({
   return (
     <>
       <div
-        className="mobile-nav-overlay"
+        className={`mobile-nav-overlay ${isOpen ? 'is-open' : ''}`}
         aria-hidden="true"
         onClick={onClose}
       />
       <aside
         ref={drawerRef}
-        className="mobile-nav-drawer"
+        className={`mobile-nav-drawer ${isOpen ? 'is-open' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label="Menu de navigation"
@@ -106,14 +107,14 @@ export default function MobileNavDrawer({
           <ul>
             {links.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="mobile-nav-link"
                   onClick={onClose}
                   data-instant-scroll={link.href.startsWith('/') && link.href.includes('#') ? '' : undefined}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -127,8 +128,8 @@ export default function MobileNavDrawer({
         )}
         {showCtaButtons && (
           <div className="mobile-nav-cta">
-            <a href="#contact" className="btn btn--secondary" onClick={onClose}>Nous contacter</a>
-            <a href="#inscription" className="btn btn--primary" onClick={onClose}>S'inscrire</a>
+            <Link href="/contact" className="btn btn--secondary" onClick={onClose}>Nous contacter</Link>
+            <Link href="/inscription" className="btn btn--primary" onClick={onClose}>S'inscrire</Link>
           </div>
         )}
       </aside>

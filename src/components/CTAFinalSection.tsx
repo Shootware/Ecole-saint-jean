@@ -10,7 +10,7 @@ export default function CTAFinalSection() {
               <h2 id="cta-final-title" className="section-head">Prêt à nous rejoindre ?</h2>
               <p className="lead">Inscrivez votre enfant, venez nous rencontrer ou posez-nous vos questions. L'équipe du Collège Saint-Jean est à votre écoute.</p>
               <div className="cta-final-actions">
-                <a href="#inscription" className="btn btn--primary btn--lg">
+                <a href="/inscription" className="btn btn--primary btn--lg">
                   Préinscription en ligne
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -20,14 +20,14 @@ export default function CTAFinalSection() {
                     <polyline points="10 9 9 9 8 9" />
                   </svg>
                 </a>
-                <a href="#contact" className="btn btn--outline btn--lg">
+                <a href="/contact" className="btn btn--outline btn--lg">
                   Nous contacter
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </a>
-                <a href="/actualites/portes-ouvertes-2026" className="btn btn--ghost btn--lg">
+                <a href="/portes-ouvertes" className="btn btn--ghost btn--lg">
                   Portes ouvertes 18 oct.
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />

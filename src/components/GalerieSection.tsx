@@ -256,7 +256,7 @@ export default function GalerieSection() {
           <div className="galerie-track" style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
             {galerieImages.map((img, index) => (
               <article
-                key={img.src}
+                key={index}
                 className="galerie-slide"
                 role="group"
                 aria-roledescription="slide"

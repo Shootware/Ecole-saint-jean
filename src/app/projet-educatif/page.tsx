@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import SimpleNav from '@/components/SimpleNav';
+import MainNav from '@/components/MainNav';
 import { valeursFondamentales } from '@/data/values';
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ProjetEducatifPage() {
   return (
     <>
-      <SimpleNav />
+      <MainNav />
 
       <main id="main-content">
         <section className="pe-hero" aria-labelledby="pe-title">

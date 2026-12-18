@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import SimpleNav from '@/components/SimpleNav';
+import MainNav from '@/components/MainNav';
 
 export const metadata: Metadata = {
   title: 'Contact — Collège Saint-Jean',
@@ -58,7 +58,7 @@ const transports = [
 export default function ContactPage() {
   return (
     <>
-      <SimpleNav />
+      <MainNav />
 
       <main id="main-content">
         {/* HERO */}

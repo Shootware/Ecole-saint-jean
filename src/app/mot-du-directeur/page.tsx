@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import SimpleNav from '@/components/SimpleNav';
+import MainNav from '@/components/MainNav';
 import HashScroll from '@/components/HashScroll';
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function MotDuDirecteurPage() {
   return (
     <>
-      <SimpleNav />
+      <MainNav />
       <HashScroll />
 
       <main id="main-content">

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import SimpleNav from '@/components/SimpleNav';
+import MainNav from '@/components/MainNav';
 
 export const metadata: Metadata = {
   title: 'Actualités — Collège Saint-Jean',
@@ -93,7 +93,7 @@ const actualites = [
 export default function ActualitesPage() {
   return (
     <>
-      <SimpleNav />
+      <MainNav />
 
       <main id="main-content">
         {/* HERO */}
