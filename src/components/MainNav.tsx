@@ -468,8 +468,7 @@ export default function MainNav() {
         <MobileNavDrawer
           isOpen={mobileNavOpen}
           onClose={() => setMobileNavOpen(false)}
-          links={flatLinks}
-          showLangSelect
+          items={mainNavItems}
           showCtaButtons
         />
       </>
@@ -611,8 +610,7 @@ export default function MainNav() {
       <MobileNavDrawer
         isOpen={mobileNavOpen}
         onClose={() => setMobileNavOpen(false)}
-        links={flatLinks}
-        showLangSelect
+        items={mainNavItems}
         showCtaButtons
       />
     </>

@@ -54,7 +54,6 @@ export default function SimpleNav() {
         isOpen={mobileNavOpen}
         onClose={() => setMobileNavOpen(false)}
         links={pageNavLinks}
-        showLangSelect={false}
         showCtaButtons={false}
       />
     </>
