@@ -155,18 +155,17 @@ export function InfoTicker({
           border-bottom: 2px solid var(--color-border);
           font-family: var(--font-body);
           min-height: 44px;
-          max-width: ${maxWidth};
-          margin: 0 auto;
-          border-radius: var(--radius-lg);
-          box-shadow: var(--shadow-card);
+          width: 100%;
         }
         .info-ticker__fixed-block {
           display: inline-flex;
           align-items: center;
           gap: var(--space-sm);
           flex-shrink: 0;
-          padding-right: var(--space-md);
-          border-right: 2px solid var(--color-border);
+          padding: 0 var(--space-md);
+          background: oklch(55% 0.22 25); /* RED background */
+          height: 100%;
+          margin: calc(var(--space-sm) * -1) 0;
         }
         .info-ticker__icon {
           display: inline-flex;
@@ -175,8 +174,8 @@ export function InfoTicker({
           width: 24px;
           height: 24px;
           border-radius: var(--radius-full);
-          background: oklch(55% 0.22 25 / 0.15);
-          color: oklch(55% 0.22 25);
+          background: oklch(100% 0 0 / 0.2);
+          color: var(--color-paper);
         }
         .info-ticker__label {
           font-family: var(--font-mono);
@@ -184,7 +183,7 @@ export function InfoTicker({
           font-weight: var(--font-weight-bold);
           text-transform: uppercase;
           letter-spacing: 0.08em;
-          color: oklch(55% 0.22 25);
+          color: var(--color-paper);
           white-space: nowrap;
         }
         .info-ticker__dynamic {
@@ -245,11 +244,14 @@ export function InfoTicker({
         }
         @media (max-width: 640px) {
           .info-ticker {
-            max-width: 100%;
             border-radius: 0;
             border-left: none;
             border-right: none;
             padding: var(--space-xs) var(--gutter-sm);
+          }
+          .info-ticker__fixed-block {
+            margin: calc(var(--space-xs) * -1) calc(var(--gutter-sm) * -1);
+            padding: 0 var(--gutter-sm);
           }
           .info-ticker__label { font-size: 10px; }
           .info-ticker__icon { width: 20px; height: 20px; }
