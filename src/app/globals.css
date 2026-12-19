@@ -465,6 +465,7 @@ main > .section { z-index: 2; }
   .nav-inner { justify-content: space-between; }
   .nav-actions { display: flex; align-items: center; gap: var(--space-md); }
   .nav-actions .nav-cta { margin-right: var(--space-md); }
+  .nav-cta { padding: 0 var(--space-md); font-size: 0.8125rem; min-height: 40px; }
   .values-list { grid-template: repeat(2, 1fr); }
   .values-list--3 { grid-template: repeat(2, 1fr); }
 }
